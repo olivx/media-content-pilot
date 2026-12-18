@@ -1,0 +1,50 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+.codex/
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Studio and browser tests
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local state and media
+.demo/
+.storage/
+/storage/
+/data/
+*.log
+*.sqlite3
+*.sqlite3-*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+._*
+*~
+
+# Local handoff artifacts
+/.local-state/
