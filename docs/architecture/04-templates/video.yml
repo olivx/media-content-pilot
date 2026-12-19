@@ -1,0 +1,72 @@
+schema: 1
+pipeline: narrated_video
+revision: 1
+inputs: [brief, style, voice, music]
+limits:
+  currency: USD
+  budget: "12.00"
+  parallel: 3
+  attempts: 3
+  repairs_per_item: 1
+steps:
+  - id: research
+    bot: text.research@1
+    bind: {brief: input.brief}
+    emits: [facts]
+  - id: script
+    bot: text.script@1
+    bind: {brief: input.brief, facts: research.facts}
+    emits: [script]
+    approval: human
+  - id: plan
+    bot: video.storyboard@1
+    bind: {script: script.script}
+    emits: [scenes]
+  - id: prompt
+    bot: text.visual_prompt@1
+    each: plan.scenes
+    bind: {scene: item.visual, style: input.style, duration: item.target_s}
+    config: {template: visual_scene@1}
+    emits: [direction]
+  - id: voice
+    bot: audio.speak@1
+    each: plan.scenes
+    bind: {text: item.text, voice: input.voice}
+    emits: [wav, duration]
+  - id: picture
+    bot: image.generate@1
+    each: plan.scenes
+    bind: {direction: prompt.direction}
+    emits: [image]
+  - id: shot
+    bot: video.animate@1
+    each: plan.scenes
+    bind: {image: picture.image, direction: prompt.direction, duration: voice.duration}
+    emits: [clip]
+  - id: captions
+    bot: audio.align@1
+    each: plan.scenes
+    bind: {audio: voice.wav, text: item.text}
+    emits: [cues]
+  - id: check
+    bot: video.inspect_scene@1
+    each: plan.scenes
+    bind: {clip: shot.clip, audio: voice.wav, cues: captions.cues, goal: item.visual}
+    emits: [report]
+    approval: policy
+    repair: {caption_drift: captions, corrupt_clip: shot}
+  - id: edit
+    bot: video.compose@1
+    collect: plan.scenes
+    bind: {clips: shot.clip, audio: voice.wav, subtitles: captions.cues, checks: check.report, music: input.music}
+    emits: [timeline]
+  - id: render
+    bot: video.render@1
+    bind: {timeline: edit.timeline}
+    config: {width: 1920, height: 1080, fps: 30}
+    emits: [master]
+  - id: final
+    bot: video.inspect_master@1
+    bind: {file: render.master, expected: edit.timeline}
+    emits: [report]
+    approval: human

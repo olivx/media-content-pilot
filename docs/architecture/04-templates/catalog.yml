@@ -1,0 +1,38 @@
+schema: 1
+pipeline: multilingual_catalog
+revision: 1
+inputs: [sheet, tone, language]
+limits:
+  currency: USD
+  budget: "3.00"
+  parallel: 2
+  attempts: 2
+  repairs_per_item: 1
+steps:
+  - id: read
+    bot: table.read@1
+    bind: {file: input.sheet}
+    emits: [rows]
+  - id: describe
+    bot: text.describe@1
+    each: read.rows
+    bind: {facts: item.attributes, tone: input.tone}
+    emits: [original]
+  - id: translate
+    bot: text.translate@1
+    each: read.rows
+    bind: {text: describe.original, language: input.language}
+    emits: [translation]
+  - id: check
+    bot: text.inspect@1
+    each: read.rows
+    bind: {source: describe.original, target: translate.translation, language: input.language}
+    emits: [report]
+    approval: policy
+    repair: {wrong_language: translate}
+  - id: export
+    bot: table.write@1
+    collect: read.rows
+    bind: {rows: read.rows, originals: describe.original, translations: translate.translation, checks: check.report}
+    emits: [sheet]
+    approval: human
