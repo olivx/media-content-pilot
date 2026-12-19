@@ -1,0 +1,21 @@
+# 01 — Start a production
+
+Turn a channel description into a reviewed creative brief and open a production from an idea.
+
+**Starting point** — A creator with a channel concept. No connected account required.
+
+## Acceptance demonstration
+
+Save two contrasting profiles. Start one production directly from an idea and another from compared pitches. Reopen both and show that each keeps its approved direction and budget.
+
+**Deferred** — Automated trend discovery, competing visual proposals and account connections.
+
+| Ticket | Observable acceptance check |
+|---|---|
+| [MP-053](plan.md#mp-053) | Close and reopen the studio. Edit the duration for one channel without affecting a second one. Reject an inverted duration range and preserve unsaved edits after a failed save. |
+| [MP-058](plan.md#mp-058) | With a $5 cap, $3 confirmed and $1 pending, block a $1.01 request. A timeout followed by confirmation posts one charge. A rejected output retains its cost. |
+| [MP-069](plan.md#mp-069) | Keep one suggestion, change another and reject a third. Only explicit approval changes the active direction. Existing productions retain their version. |
+| [MP-054](plan.md#mp-054) | Compare three ideas with incomplete evidence. Show unknowns without inventing scores. Opening an existing idea bypasses comparison. |
+| [MP-055](plan.md#mp-055) | Reopen the approved brief after changing channel defaults. The pitch and references remain intact. Deferred ideas cannot trigger generation. |
+
+[Roadmap](../../roadmap.md) · [Board](../../board.md) · [Spec](spec.md) · [Plan](plan.md) · [Status](status.md) · [History](history.md)
