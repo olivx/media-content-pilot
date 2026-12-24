@@ -17,6 +17,14 @@ Use **P0** for loss, unintended charges, release safety and other critical block
 
 For new work, add the ID to the appropriate phase files below. Prefix the work label with the type and priority when different from a normal release feature. Record discovery date, affected ticket, impact, estimate and any displaced work in history. If priorities change, preserve the previous plan and explain the difference. Check prerequisites before promoting a ticket. At each review record actual effort, manual production time, waiting time and revised forecast.
 
+## GitHub issues
+
+Use one [issue](https://github.com/olivx/media-content-pilot/issues) per active ticket. Search open and closed issues by the exact ticket ID before creating one. Start the title with `[MP-053]` or the applicable ID. The issue number is assigned separately. Use the [ticket template](../../.github/ISSUE_TEMPLATE/ticket.md) to describe the outcome, acceptance and exclusions.
+
+Link the issue in the phase status row and link back to the ticket heading in the plan. Put the ticket ID in each related commit subject. Reference the issue with `Refs #N` in the commit body or pull request, replacing N with the actual number. Record why the approach changed, what failed and how the fix was verified. Close the issue after the acceptance check and owner review.
+
+Use issue discussion for review and the phase history for a brief record of decisions and evidence. The local board is generated from phase records. No separate GitHub project is needed. Keep credentials, private channel information and raw logs out of public issues and diffs.
+
 ## Where to write
 
 Each phase owns four files. Tickets have stable IDs across all phases. Keep a ticket's scope small enough to verify independently.

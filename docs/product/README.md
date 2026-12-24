@@ -8,7 +8,7 @@ Regenerating an entire video to fix a caption wastes time and money. Repeating t
 
 ## What varies by channel
 
-Each channel sets its audience, language, tone, visual direction and preferred voice. The platform and format determine which duration preferences apply. A production records the approved settings it uses, its topic, references and budget. Later edits to a channel leave earlier productions intact.
+A channel brings together an audience, language, creative direction and ideas. A creator can save drafts before choosing a medium, product or platform. An optional [production mode](../decisions/0006-production-modes.md) supplies a workflow reference and editable defaults. Two channels can use the same mode with different settings. For example, a printable booklet needs a format while a narrated clip also needs a duration range. A production records the approved settings it uses, its topic, references and budget. Later edits to a channel leave earlier productions intact.
 
 The [MVP](../planning/mvp.md) supports one landscape video format and manual upload. YouTube is the first intended destination. The creator can prepare an export without linking an account.
 

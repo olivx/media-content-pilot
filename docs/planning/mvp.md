@@ -10,7 +10,7 @@ The owner chose AI-assisted visual direction, channel-specific creative assets a
 
 | Area | Initial product behavior |
 |---|---|
-| Intake | Enter a topic directly or compare supplied references. No platform account required. |
+| Intake | Save channel identity and drafts first. Choose a production mode when ready. Enter a topic directly or compare supplied references. No platform account required. |
 | Direction | Edit one AI proposal. Approve the channel's style and exclusions. Preserve the revision on each production. |
 | Writing | Generate a script and scene plan, allow manual edits and pasted text. Preserve sources and flag unsupported claims. |
 | Artwork | Select permitted channel assets, import files or request still generation. Mix all three within one scene. Start with one image integration. |

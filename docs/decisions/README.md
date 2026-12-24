@@ -9,6 +9,7 @@ The owner accepted this direction during the product interview. Acceptance recor
 | [ADR 0003](0003-data.md) | Share PostgreSQL and manage domain schemas through Liquibase | Accepted |
 | [ADR 0004](0004-workflows.md) | Adopt existing workflow tools after evaluation | Accepted strategy, runtime open |
 | [ADR 0005](0005-local-first.md) | Start locally and track cost by operation | Accepted |
+| [ADR 0006](0006-production-modes.md) | Separate channel identity from reusable production modes | Accepted direction |
 
 ## Maintaining decisions
 

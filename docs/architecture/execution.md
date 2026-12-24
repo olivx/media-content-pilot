@@ -6,9 +6,10 @@ These are requirements for evaluating tools and designing contracts. The [local 
 
 | Input | Responsibility |
 |---|---|
+| Production mode | Reusable media defaults and a workflow revision chosen for a channel. See [ADR 0006](../decisions/0006-production-modes.md). |
 | Workflow YAML | Named steps, dependencies, inputs, outputs, approvals and collections |
 | Capability | A registered, versioned bot or tool with typed input and output |
-| Profile | Model and resource preferences for a particular experiment |
+| Execution profile | Model and resource preferences for a particular experiment |
 | Prompt | Versioned instructions and explicit context fields |
 | Policy | Budget, permissions, quality thresholds, retry and review limits |
 
