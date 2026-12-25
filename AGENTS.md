@@ -18,6 +18,16 @@ Work in Portuguese with the owner and write repository content in English. Durin
 - Version inputs, outputs and workflow definitions. Track attempts, artifacts, reviews, provider operations and costs. Separate process success, quality and human approval. Reconcile uncertain paid operations before resubmitting.
 - Use local fixtures and simulated spending for development checks. Intercept external APIs in tests. Never commit secrets, signed URLs or private media.
 
+## Code Review Rules
+
+For GitHub reviews, compare the PR head with its declared base. In a stack, check the current diff against its stated scope. Leave work assigned to later PRs out of the findings. Review only, without editing files or updating the board.
+
+Report concrete P0/P1 defects introduced by changed lines. For each finding, identify the trigger, impact and smallest safe correction. Never quote credentials, signed URLs or private content in a comment.
+
+- **Local access and secrets.** Keep host ports for the local Studio, API and database on loopback. Internal Compose traffic is expected. Flag changes that expose them to other hosts or leak sensitive data through examples, logs, errors or client bundles. Empty placeholders and synthetic fixtures are expected.
+- **Channel isolation and data loss.** Check direct reads, writes and cached results with two channels. Sharing a mode must preserve independent settings, drafts and assets. Flag stale writes that overwrite newer edits, failed saves that discard input, and migrations that break existing ownership or values.
+- **Side effects and approval.** Flag retries that can duplicate a charge before reconciliation, publishing without explicit approval, and changes that overwrite unrelated approved work. Tests must use simulated spending and isolated data. Check setup and recovery instructions for commands that could target the operator's database.
+
 ## Verify and hand off
 
 Run checks relevant to the change. For the reference lab use the [root commands](README.md). Keep the three-scene correction and catalog counts as regression cases for workflow evaluation. Add application tests for new behavior.
