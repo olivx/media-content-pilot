@@ -1,12 +1,12 @@
 # Delivery board
 
-**0/24 tickets done** across 9 phases. Counts track tickets. Release acceptance depends on the demonstration.
+**0/26 tickets done** across 9 phases. Counts track tickets. Release acceptance depends on the demonstration.
 
 [Product roadmap](roadmap.md) · [Current handoff](status.md) · [How to update this board](README.md)
 
 | Phase and tickets | State | Done | Focus | Records |
 |---|---|---|---|---|
-| [01 — Start a production](phases/01-brief/status.md) | Ready | 0/5 | MP-053 | [Spec](phases/01-brief/spec.md) · [Plan](phases/01-brief/plan.md) · [History](phases/01-brief/history.md) |
+| [01 — Start a production](phases/01-brief/status.md) | In review | 0/7 | MP-077, MP-078, MP-053 | [Spec](phases/01-brief/spec.md) · [Plan](phases/01-brief/plan.md) · [History](phases/01-brief/history.md) |
 | [02 — Approve the story](phases/02-story/status.md) | Backlog | 0/2 | — | [Spec](phases/02-story/spec.md) · [Plan](phases/02-story/plan.md) · [History](phases/02-story/history.md) |
 | [03 — See a working sample](phases/03-sample/status.md) | Backlog | 0/4 | — | [Spec](phases/03-sample/spec.md) · [Plan](phases/03-sample/plan.md) · [History](phases/03-sample/history.md) |
 | [04 — Finish and repair scenes](phases/04-review/status.md) | Backlog | 0/3 | — | [Spec](phases/04-review/spec.md) · [Plan](phases/04-review/plan.md) · [History](phases/04-review/history.md) |

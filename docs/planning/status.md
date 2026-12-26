@@ -1,8 +1,8 @@
 # Current handoff
 
-**State** — The [MVP baseline](mvp.md) is ready for implementation planning and execution. No software delivery has started. The [board](board.md) now follows the [nine-phase roadmap](roadmap.md).
+**State** — [MP-053](phases/01-brief/plan.md#mp-053) is in review. Application code and tests are on the feature branch for owner review. [MP-077](phases/01-brief/plan.md#mp-077) and [MP-078](phases/01-brief/plan.md#mp-078) cover setup and documentation separately. [Board](board.md) · [Verification notes](phases/01-brief/history.md)
 
-**Next action** — [MP-053](phases/01-brief/plan.md#mp-053). Deliver the first local channel profile and draft production. Check the [acceptance criteria](phases/01-brief/spec.md) using two contrasting channels and no external calls. Track actual effort and record decisions in [phase history](phases/01-brief/history.md).
+**Next action** — Review the [three branches](phases/01-brief/history.md#review-branches) in order. Use the [quickstart](../../README.md#review-mp-053) to check [GitHub issue #1](https://github.com/olivx/media-content-pilot/issues/1). Compare each branch against its immediate base. The owner will review and merge the pull requests. MP-058 follows acceptance.
 
 **Working agreement** — The owner confirmed hybrid assets and delegated remaining MVP defaults. Proceed on reversible product choices, record the reasoning and revisit based on evidence. Keep approvals for real spend and publishing separate. Provider selection and actual weekly capacity remain open.
 
@@ -10,7 +10,7 @@
 
 - [Product direction](../product/README.md), [channel settings and asset history](../product/art-direction.md) and [domain vocabulary](../product/domains.md).
 - [System architecture](../architecture/README.md), [accepted decisions](../decisions/README.md) and [engineering guide](../engineering/README.md).
-- [Python lab](../architecture/06-examples/README.md) and sample recipes. The actual API, frontend, infrastructure, migrations and workflow runtime have yet to be scaffolded.
+- [Python lab](../architecture/06-examples/README.md) and sample recipes. The channel API, studio, mode catalog and two migrations are under review. Workflow execution remains future work.
 
 ## History
 
@@ -29,6 +29,46 @@ On 2026-12-17 and 2026-12-18 the three [local tests](../architecture/06-examples
 - The creator approved one editable AI proposal for visual direction, per-channel libraries, hybrid sourcing and usage history. The [cost review](visual-costs.md) records provider candidates. No paid trials or vendor commitments were made.
 - The [nine-phase roadmap](roadmap.md) retains MP-053 through MP-068 and adds MP-069 through MP-076. MP-058 precedes paid assistance. The MVP forecast grew from 80–140 to 100–180 hours to cover assisted setup and budget controls (8–18 hours), hybrid assets and layered previews (8–16) and reuse tracking and selective repairs (4–6).
 
+### 2026-12-18 — MP-053 implementation review
+
+The initial screen now covers independent channel profiles and draft productions. No external model or paid operation is involved. See the [phase history](phases/01-brief/history.md) for what passed, the offline preview boundary and remaining verification.
+
 ### 2026-12-19 — Documentation scope
 
 Consolidated superseded plans and workflow research. Channel preferences are operator inputs. The export demonstration checks two configured duration ranges. The nine phases, 24 tickets and release estimates remain unchanged.
+
+### 2026-12-19 — MP-053 review pass
+
+Revised the backend and Studio after the first code review. Dependency installation, database migrations, API integration and a connected browser run succeeded. See [test evidence](phases/01-brief/history.md#connected-review). Owner review remains open.
+
+### 2026-12-22 — MP-053 API review
+
+The current API fails during import. A proposed correction was tested separately to preserve the owner's edits. See [review findings](phases/01-brief/history.md#api-review). The ticket remains in review.
+
+### 2026-12-22 — MP-053 API corrections
+
+Applied the reviewed fixes and introduced the router interface in the API host. All 18 tests passed in the working tree. See [verification evidence](phases/01-brief/history.md#api-corrections).
+
+### 2026-12-22 — MP-053 production modes
+
+Channel identity and drafts can be saved independently of media type. The [mode catalog](../../apps/workflows/modes.yaml) supplies planning defaults and versioned workflow references. One channel can select one current mode. See [verification evidence](phases/01-brief/history.md#reusable-production-modes). Product links and workflow execution remain future work.
+
+### 2026-12-24 — Public review preparation
+
+Prepared a [ticket template](../../.github/ISSUE_TEMPLATE/ticket.md) and [issue conventions](README.md#github-issues). The phase table links to a ticket search pending a confirmed issue number. The local board remains a generated index. See the [review evidence](phases/01-brief/history.md#public-review).
+
+### 2026-12-24 — Authenticated repository check
+
+GitHub CLI access is confirmed. No existing MP-053 issue was found. See the [public review record](phases/01-brief/history.md#public-review). The initial push and commit author privacy review remain separate from issue tracking.
+
+### 2026-12-24 — MP-053 issue linked
+
+[GitHub issue #1](https://github.com/olivx/media-content-pilot/issues/1) is open for [MP-053](phases/01-brief/plan.md#mp-053). The owner review is pending. See the [publication record](phases/01-brief/history.md#public-review).
+
+### 2026-12-24 — Separate setup, documentation and application review
+
+Split the 108 pending paths into [three reviews](phases/01-brief/history.md#review-branches). MP-077 and MP-078 account for work already included in MP-053. The board now tracks 26 tickets across the same nine phases. Release scope and estimates are unchanged.
+
+### 2026-12-24 — Pull request review
+
+Review [local infrastructure](https://github.com/olivx/media-content-pilot/issues/2), [documentation](https://github.com/olivx/media-content-pilot/issues/3) and [application behavior](https://github.com/olivx/media-content-pilot/issues/1) in that order. The [branch table](phases/01-brief/history.md#review-branches) identifies each comparison base. Manual acceptance and merge remain with the owner.
