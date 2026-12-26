@@ -18,6 +18,10 @@ Work in Portuguese with the owner and write repository content in English. Durin
 - Version inputs, outputs and workflow definitions. Track attempts, artifacts, reviews, provider operations and costs. Separate process success, quality and human approval. Reconcile uncertain paid operations before resubmitting.
 - Use local fixtures and simulated spending for development checks. Intercept external APIs in tests. Never commit secrets, signed URLs or private media.
 
+## Project skills
+
+Use [github-delivery](.agents/skills/github-delivery/SKILL.md) for issues, branch splits and PRs. Use [codex-pr-review](.agents/skills/codex-pr-review/SKILL.md) to check or request a GitHub review. Use [studio-react](.agents/skills/studio-react/SKILL.md) for Studio changes. Select skills by the requested behavior. Read only the supporting references needed for that task. Examples for future integrations do not add requirements to a delivery.
+
 ## Code Review Rules
 
 For GitHub reviews, compare the PR head with its declared base. In a stack, check the current diff against its stated scope. Leave work assigned to later PRs out of the findings. Review only, without editing files or updating the board.
