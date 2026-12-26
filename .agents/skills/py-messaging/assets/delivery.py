@@ -5,7 +5,6 @@ from collections.abc import Callable
 from contextlib import AbstractContextManager
 from contextvars import ContextVar
 from dataclasses import dataclass
-from typing import Protocol
 
 from lagom import Container
 
@@ -41,7 +40,8 @@ class Delivery(ABC):
     def process(self, event: Notice) -> None: ...
 
 
-class IndexRevision(Protocol):
+class IndexRevision(ABC):
+    @abstractmethod
     def execute(self, event_id: str, revision_id: int) -> None: ...
 
 

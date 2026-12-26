@@ -1,7 +1,4 @@
----
-name: py-db-async-session
-description: Manage SQLAlchemy AsyncSession when an async database driver is required.
----
+# Async sessions
 
 Use create_async_engine and async_sessionmaker at startup. Open an AsyncSession per independent task in the middleware or handler. Resolve it through an operation-local provider in adapters. Await rollback on failure and close on every exit. Avoid sharing a session across gather calls.
 

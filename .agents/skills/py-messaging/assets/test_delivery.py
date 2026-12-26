@@ -18,7 +18,7 @@ def test_replay(tmp_path):
             finally:
                 db.rollback()
 
-        class Index:
+        class Index(IndexRevision):
             def execute(self, event_id, revision_id):
                 db.execute(
                     "INSERT OR IGNORE INTO effects VALUES (?, ?)",
