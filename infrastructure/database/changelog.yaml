@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: apps/channels/migrations/001-studio.sql
+  - include:
+      file: apps/channels/migrations/002-production-profiles.sql

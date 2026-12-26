@@ -2,11 +2,23 @@
 
 **Estimated effort** — 20–38 hours including implementation, review and verification. Revisit after the demonstration. Capture actual effort and failed attempts in [history](history.md).
 
+## MP-077
+
+**Prepare the local Studio environment** · Included in the MP-053 estimate · [GitHub issue #2](https://github.com/olivx/media-content-pilot/issues/2)
+
+Review the local commands, environment example, repository exclusions, PostgreSQL and Liquibase setup, mode catalog, dependency locks and Studio tooling together. Check the database startup and migrations in isolation. Running the application and its tests also requires MP-053.
+
+## MP-078
+
+**Document Studio setup and review** · Included in the MP-053 estimate · [GitHub issue #3](https://github.com/olivx/media-content-pilot/issues/3)
+
+Explain setup, the choice of an optional production mode, upgrade considerations and the acceptance journey. Keep the issue template, design decisions, planning records and README together. Review this change against MP-077 so its diff contains only Markdown.
+
 ## MP-053
 
-**Save a channel and draft production** · 8–14 h · First ticket
+**Save a channel and draft production** · 8–14 h including MP-077 and MP-078 · [GitHub issue #1](https://github.com/olivx/media-content-pilot/issues/1)
 
-Create, edit and reopen a local channel profile and draft production. Keep audience, language, format, target duration, voice preference and references configurable. Include the minimal setup needed to run this first screen.
+Create, edit and reopen a channel and drafts using name, audience and language. Allow optional type, references and preferred platform. Let the creator select one [reusable mode](../../../decisions/0006-production-modes.md), customize it per channel or remove it. Show duration and voice only for videos. Keep draft titles and ideas independent of the selection. Include the minimal setup needed to run this first screen. Defer execution, product links and account connections.
 
 ## MP-058
 

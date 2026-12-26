@@ -12,7 +12,9 @@ Save two contrasting profiles. Start one production directly from an idea and an
 
 | Ticket | Observable acceptance check |
 |---|---|
-| [MP-053](plan.md#mp-053) | Close and reopen the studio. Edit the duration for one channel without affecting a second one. Reject an inverted duration range and preserve unsaved edits after a failed save. |
+| [MP-077](plan.md#mp-077) | Start a disposable local database using the example settings and a private password. Apply both migrations and confirm a second update has no work pending. |
+| [MP-078](plan.md#mp-078) | Find the setup steps, upgrade guidance and mode examples from the README. Verify that the phase records agree with the generated board. |
+| [MP-053](plan.md#mp-053) | Reopen a channel and draft without a mode. Choose a document without video fields. Share one video mode across two channels, edit one duration independently and clear the mode without losing drafts. Reject an inverted range and retain edits after a failed save. |
 | [MP-058](plan.md#mp-058) | With a $5 cap, $3 confirmed and $1 pending, block a $1.01 request. A timeout followed by confirmation posts one charge. A rejected output retains its cost. |
 | [MP-069](plan.md#mp-069) | Keep one suggestion, change another and reject a third. Only explicit approval changes the active direction. Existing productions retain their version. |
 | [MP-054](plan.md#mp-054) | Compare three ideas with incomplete evidence. Show unknowns without inventing scores. Opening an existing idea bypasses comparison. |

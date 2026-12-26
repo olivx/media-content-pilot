@@ -8,7 +8,7 @@ Phases 1–5 deliver the semi-automatic MVP. Phases 6–9 are forecasts to revis
 
 ## The smallest useful workflow
 
-Start with one reusable format for narrated videos using still images, simple motion and captions. Channel identity, language, duration, voice and spending limit are inputs. Test the same workflow with two independent profiles. Changing the duration, language or creative direction of one channel must leave the other unchanged.
+Save ideas independently of the production mode. The first end-to-end workflow targets narrated videos using still images, simple motion and captions. A document preset exercises setup only. Channel identity, language, duration, voice and spending limit are inputs. Test the same workflow with two independent profiles. Changing the duration, language or creative direction of one channel must leave the other unchanged.
 
 The creator approves the script, scene plan, media sample and final cut. Each approval lets the next group of tasks run together within the approved budget. Manual replacement of media is always available. The creator decides whether to publish.
 

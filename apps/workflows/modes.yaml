@@ -1,0 +1,23 @@
+- id: narrated-video@1
+  name: Narrated video
+  media_type: video
+  workflow: narrated-video@1
+  format: Long-form
+  video:
+    min_seconds: 480
+    max_seconds: 720
+
+- id: short-video@1
+  name: Short video
+  media_type: video
+  workflow: narrated-video@1
+  format: Short-form
+  video:
+    min_seconds: 15
+    max_seconds: 45
+
+- id: illustrated-document@1
+  name: Illustrated document
+  media_type: document
+  workflow: illustrated-pages@1
+  format: Printable booklet
