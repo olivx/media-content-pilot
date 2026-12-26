@@ -4,7 +4,7 @@ Media Pilot helps a creator plan, produce and review digital media across channe
 
 The operator should be able to reject a single caption, keep the approved narration and visuals, and see the cost of the correction before spending more.
 
-**Current state** — MP-053 is in review. The first studio screen creates, edits and reopens channel profiles and their production drafts. Media generation and publishing are later deliveries. See the [verification record](docs/planning/phases/01-brief/history.md) for test results and review status.
+**Current state** — [MP-053](https://github.com/olivx/media-content-pilot/issues/1) is complete. The first studio screen creates, edits and reopens channel profiles and their production drafts. Media generation and publishing are later deliveries. See the [verification record](docs/planning/phases/01-brief/history.md) for test results and review status.
 
 ## Run the local studio
 
@@ -61,7 +61,7 @@ Use `media_type: document` and omit `video` for untimed documents. The API expos
 - [Product roadmap](docs/planning/roadmap.md) — first use, MVP, beta, V1 and delivery forecasts.
 - Read the [product vision](docs/product/README.md) and [channel configuration and asset rules](docs/product/art-direction.md).
 - Review the [architecture](docs/architecture/README.md) and [decision records](docs/decisions/README.md).
-- Review the [MVP scope](docs/planning/mvp.md) and [delivery tickets](docs/planning/board.md). Resume work from the [session handoff](docs/planning/status.md). See the [documentation index](docs/README.md) for the complete map.
+- Review the [MVP scope](docs/planning/mvp.md) and [active issues](https://github.com/olivx/media-content-pilot/issues) or the [phase snapshot](docs/planning/board.md). Resume work from the [session handoff](docs/planning/status.md). See the [documentation index](docs/README.md) for the complete map.
 
 ## Try the local examples
 
