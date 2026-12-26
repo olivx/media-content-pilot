@@ -24,9 +24,7 @@ class Resource:
     permissions: ClassVar[Mapping[str, str]]
 
 
-def application(
-    container: Container, verifier: Verifier, *resources: type[Resource]
-) -> FastAPI:
+def application(container: Container, verifier: Verifier, *resources: type[Resource]) -> FastAPI:
     gate = Gate(verifier)
     approved = []
 
@@ -62,9 +60,7 @@ def application(
                 method,
                 methods=[verb],
                 status_code=status,
-                response_model=None
-                if status == 204
-                else get_type_hints(method)["return"],
+                response_model=None if status == 204 else get_type_hints(method)["return"],
             )
             approved.append(app.routes[-1])
     return app

@@ -4,7 +4,6 @@ from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import Generic, TypeVar
 
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session, scoped_session, sessionmaker
@@ -48,10 +47,7 @@ class RequestBoundary:
             await self._next(scope, receive, send)
 
 
-Payload = TypeVar("Payload")
-
-
-class DeliveryHandler(ABC, Generic[Payload]):
+class DeliveryHandler[Payload](ABC):
     def __init__(self, sessions: SessionFactory) -> None:
         self._sessions = sessions
 

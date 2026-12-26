@@ -11,9 +11,7 @@ class Rebuild(ABC):
     def execute(self, revision_id: int, *, preview: bool) -> str: ...
 
 
-def commands(
-    container: Container, begin: Callable[[], AbstractContextManager]
-) -> click.Group:
+def commands(container: Container, begin: Callable[[], AbstractContextManager]) -> click.Group:
     rebuild = container[Rebuild]
 
     @click.group()

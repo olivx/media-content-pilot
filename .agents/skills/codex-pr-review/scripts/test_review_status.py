@@ -26,12 +26,8 @@ class ReviewStatusTests(unittest.TestCase):
         self.assertIn("comment completed findings=False", list(evidence(self.pr))[1])
 
     def test_receipt_is_only_a_hint(self):
-        self.comment["body"] = (
-            "<!-- codex-review-receipt:v1 -->\n**Reviewed commit:** `aaaaaaaaaa`"
-        )
-        self.assertIn(
-            "Receipt for aaaaaaaaaa (verify full SHA)", list(evidence(self.pr))[1]
-        )
+        self.comment["body"] = "<!-- codex-review-receipt:v1 -->\n**Reviewed commit:** `aaaaaaaaaa`"
+        self.assertIn("Receipt for aaaaaaaaaa (verify full SHA)", list(evidence(self.pr))[1])
 
     def test_changed_head(self):
         self.pr["headRefOid"] = "b" * 40
@@ -46,9 +42,7 @@ class ReviewStatusTests(unittest.TestCase):
     def test_unknown_and_security_only_results(self):
         for body in ("unrecognized", "{", '{"security_review":{"status":"completed"}}'):
             self.comment["body"] = f"<!-- codex-review-state:v1 {body} -->"
-            self.assertIn(
-                "Unverified commit comment unknown", list(evidence(self.pr))[1]
-            )
+            self.assertIn("Unverified commit comment unknown", list(evidence(self.pr))[1])
 
     def test_running_is_not_a_result(self):
         self.comment["body"] = self.comment["body"].replace("completed", "running")

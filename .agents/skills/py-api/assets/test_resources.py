@@ -65,10 +65,7 @@ def test_providers(local, catalog):
     ) as client:
         path = "/workspaces/5/revisions/9"
         assert client.get(path).status_code == 401
-        assert (
-            client.get(path, headers={"Authorization": "Bearer wrong"}).status_code
-            == 401
-        )
+        assert client.get(path, headers={"Authorization": "Bearer wrong"}).status_code == 401
         assert client.get(path.replace("/5/", "/6/"), headers=auth).status_code == 403
         assert client.get(path, headers=auth).json()["id"] == 9
         assert client.get("/docs").status_code == 404
@@ -91,9 +88,7 @@ def test_unregistered_route(catalog):
 
 def test_cross_workspace_grants(catalog):
     key = secrets.token_urlsafe()
-    caller = Identity(
-        "reader", frozenset({(5, "revision.write"), (6, "revision.read")})
-    )
+    caller = Identity("reader", frozenset({(5, "revision.write"), (6, "revision.read")}))
     with TestClient(build(LocalKey(key, caller), catalog)) as client:
         response = client.get(
             "/workspaces/5/revisions/9", headers={"Authorization": f"Bearer {key}"}

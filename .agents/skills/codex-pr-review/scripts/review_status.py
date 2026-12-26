@@ -58,9 +58,7 @@ def evidence(pr):
                 detail = f"formal review {node['state']}"
             else:
                 if body.startswith("<!-- codex-review-receipt:v1 -->"):
-                    match = re.search(
-                        r"\*\*Reviewed commit:\*\* `([0-9a-f]{10,40})`", body
-                    )
+                    match = re.search(r"\*\*Reviewed commit:\*\* `([0-9a-f]{10,40})`", body)
                     if match:
                         yield f"Receipt for {match[1]} (verify full SHA) {url}"
                         continue
@@ -111,9 +109,7 @@ def main():
         pr = payload["data"]["repository"]["pullRequest"]
         lines = list(evidence(pr))
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
-        sys.exit(
-            "Could not verify review history. Check gh authentication, repository and PR."
-        )
+        sys.exit("Could not verify review history. Check gh authentication, repository and PR.")
     print("\n".join(lines))
     if len(lines) == 1:
         print("No recognized evidence in this window. Check the timeline.")
