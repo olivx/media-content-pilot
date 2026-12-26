@@ -20,7 +20,7 @@ Work in Portuguese with the owner and write repository content in English. Durin
 
 ## Project skills
 
-Use [github-delivery](.agents/skills/github-delivery/SKILL.md) for issues, branch splits and PRs. Use [codex-pr-review](.agents/skills/codex-pr-review/SKILL.md) to check or request a GitHub review. Use [studio-react](.agents/skills/studio-react/SKILL.md) for Studio changes. Select skills by the requested behavior. Read only the supporting references needed for that task. Examples for future integrations do not add requirements to a delivery.
+Use [github-delivery](.agents/skills/github-delivery/SKILL.md) for ticket intake, native GitHub issue status changes, branch splits and PRs. Track active work on [GitHub Issues](https://github.com/olivx/media-content-pilot/issues). Follow the [PR linking rules](.agents/skills/github-delivery/references/publication.md) so the completing merge closes the ticket. Use [codex-pr-review](.agents/skills/codex-pr-review/SKILL.md) to check or request a GitHub review. Use [studio-react](.agents/skills/studio-react/SKILL.md) for Studio changes. Select skills by the requested behavior. Read only the supporting references needed for that task. Examples for future integrations do not add requirements to a delivery.
 
 ## Code Review Rules
 
@@ -36,4 +36,4 @@ Report concrete P0/P1 defects introduced by changed lines. For each finding, ide
 
 Run checks relevant to the change. For the reference lab use the [root commands](README.md). Keep the three-scene correction and catalog counts as regression cases for workflow evaluation. Add application tests for new behavior.
 
-Update the [handoff](docs/planning/status.md) when scope, progress, blockers or next steps change. Preserve history and link evidence. Follow the [planning conventions](docs/planning/README.md). Append attempts, errors, causes, decisions and retest results to the phase history. Update its ticket table and next action, then regenerate the [board](docs/planning/board.md) with `python -B docs/planning/board.py --write` and verify with `python -B docs/planning/board.py`. Report what was verified and what remains untested.
+Update the [handoff](docs/planning/status.md) when scope, progress, blockers or next steps change. Preserve history and link evidence. Follow the [planning conventions](docs/planning/README.md). Append attempts, errors, causes, decisions and retest results to the phase history. Update its ticket table and next action, then regenerate the [phase snapshot](docs/planning/board.md) with `python -B docs/planning/board.py --write` and verify with `python -B docs/planning/board.py`. Report what was verified and what remains untested.
