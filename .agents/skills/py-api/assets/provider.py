@@ -2,9 +2,8 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Generic, TypeVar
 
-T = TypeVar("T")
+from security import Identity, Verifier
 
 
 @dataclass(frozen=True)
@@ -13,16 +12,16 @@ class VerifiedSubject:
     subject: str
 
 
-class Provider(Generic[T]):
+class Provider(Verifier):
     def __init__(
         self,
         validate: Callable[[str], VerifiedSubject | None],
-        resolve: Callable[[VerifiedSubject], T | None],
+        resolve: Callable[[VerifiedSubject], Identity | None],
     ):
         self._validate = validate
         self._resolve = resolve
 
-    def verify(self, token: str) -> T | None:
+    def verify(self, token: str) -> Identity | None:
         subject = self._validate(token)
         if subject is None:
             return None

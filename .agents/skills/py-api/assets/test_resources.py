@@ -6,14 +6,15 @@ from typing import ClassVar
 import pytest
 from fastapi.testclient import TestClient
 from lagom import Container
+from provider import Provider, VerifiedSubject
 from resources import application
-from revisions import Catalog, Revision, Revisions
-from security import Identity, LocalKey
+from revisions import CatalogRepository, Revision, Revisions
+from security import Identity, LocalKey, Verifier
 
 CALLER = Identity("editor", frozenset({(5, "revision.read")}))
 
 
-class SqlCatalog:
+class SqlCatalogRepository(CatalogRepository):
     def __init__(self, path):
         self.path = path
 
@@ -33,17 +34,25 @@ def catalog(tmp_path):
         db.execute("CREATE TABLE revisions (workspace INTEGER, id INTEGER, title TEXT)")
         db.execute("INSERT INTO revisions VALUES (5, 9, 'Draft')")
         db.commit()
-    return SqlCatalog(path)
+    return SqlCatalogRepository(path)
 
 
-class TestVerifier:
-    def verify(self, token):
-        return CALLER if token == "verified" else None
+def test_incomplete_port():
+    with pytest.raises(TypeError):
+        Verifier()
+
+
+def external_verifier():
+    subject = VerifiedSubject("issuer", "editor")
+    return Provider(
+        lambda token: subject if token == "verified" else None,
+        lambda user: CALLER if user == subject else None,
+    )
 
 
 def build(provider, catalog):
     container = Container()
-    container[Catalog] = catalog
+    container[CatalogRepository] = catalog
     return application(container, provider, Revisions)
 
 
@@ -52,7 +61,7 @@ def test_providers(local, catalog):
     key = secrets.token_urlsafe() if local else "verified"
     auth = {"Authorization": f"Bearer {key}"}
     with TestClient(
-        build(LocalKey(key, CALLER) if local else TestVerifier(), catalog)
+        build(LocalKey(key, CALLER) if local else external_verifier(), catalog)
     ) as client:
         path = "/workspaces/5/revisions/9"
         assert client.get(path).status_code == 401
@@ -70,11 +79,11 @@ def test_policy_required():
         permissions: ClassVar[dict[str, str]] = {}
 
     with pytest.raises(ValueError):
-        application(Container(), TestVerifier(), Missing)
+        application(Container(), external_verifier(), Missing)
 
 
 def test_unregistered_route(catalog):
-    app = build(TestVerifier(), catalog)
+    app = build(external_verifier(), catalog)
     app.get("/extra")(lambda: "unexpected")
     with pytest.raises(RuntimeError, match="Unexpected route"), TestClient(app):
         pass

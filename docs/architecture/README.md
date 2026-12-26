@@ -24,7 +24,7 @@ Hosts construct adapters and inject them into use cases. Diagram arrows show res
 
 ## Boundaries
 
-- Keep invariants in entities and value objects, business actions in use cases and replaceable external capabilities behind ports. Infrastructure implements the ports. Hosts own wiring, lifecycle and delivery.
+- Keep entities as data-only dataclasses. Use cases enforce business rules, with dedicated validation functions where useful. Define replaceable capabilities through abstract base classes. Infrastructure implements the ports. Hosts own wiring, lifecycle and delivery.
 - Prefer consumer-defined ports for cross-domain reads that need isolation. A direct import of a stable public interface is acceptable for simple local calls. Avoid cycles and reads of another module's private tables.
 - Use one Python environment for compatible backend modules. A bot may run in process, in a separate environment or through a remote adapter. Introduce a separate deployment or language only for a measured dependency, performance or operational need.
 - Keep framework details out of domain contracts. Expose API data through explicit schemas. The studio consumes the API. Consider client generation from OpenAPI when the contract stabilizes.

@@ -1,6 +1,6 @@
+from abc import ABC, abstractmethod
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Protocol
 
 
 @dataclass(frozen=True)
@@ -10,11 +10,12 @@ class TitleQuery:
     revision_id: int
 
 
-class Titles(Protocol):
+class Titles(ABC):
+    @abstractmethod
     def lookup(self, query: TitleQuery) -> str | None: ...
 
 
-class LocalTitles:
+class LocalTitles(Titles):
     def __init__(self, authorized_lookup: Callable[[str, int, int], str | None]):
         self._read = authorized_lookup
 

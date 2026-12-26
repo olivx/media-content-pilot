@@ -6,7 +6,7 @@ from lagom import Container
 
 
 def test_preview():
-    class Plan:
+    class Plan(Rebuild):
         def execute(self, revision_id, *, preview):
             return "preview" if preview else "apply"
 

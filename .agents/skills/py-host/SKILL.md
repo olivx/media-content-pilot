@@ -1,12 +1,13 @@
 ---
 name: py-host
-description: Build a Python process entry point and manage startup and shutdown.
+description: Wire Python hosts with Lagom, startup, shutdown, typed settings and local CLI entry points.
 ---
 
-Validate the settings required by this process. Create its engine and session registry, initialize mappings once, configure Lagom, then register endpoints or handlers. Keep the owning context alive through execution. Stop accepting work, drain active operations and release resources in reverse order.
+Build the container at the host composition root. Validate only the settings this process consumes. Create shared resources, initialize mappings once, bind ports to adapters and resolve typed constructors before registering routes or handlers. Keep container lookups in the host. Use separate module containers only if bindings conflict.
 
-Use one operation scope per request, message or independent job. Keep business decisions out of startup hooks.
+When the process uses persistence, supply the engine or test connection before registration. Share one session factory across middleware, repositories and the transaction port. Open a scope per request, delivery or independent job. Resolve concrete sessions inside that scope.
 
-## Verify
+On shutdown, drain active work and release resources in reverse order. Check startup failure, cleanup after partial initialization and isolation across two operations and two application instances.
 
-Test startup with missing configuration and shutdown after partial initialization. Check that a worker needs no unrelated web settings.
+- For environment changes, read [typed settings](references/settings.md).
+- For command-line entry points, read [CLI operations](references/cli.md).

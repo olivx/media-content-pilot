@@ -1,12 +1,13 @@
+from abc import ABC, abstractmethod
 from collections.abc import Callable
 from contextlib import AbstractContextManager
-from typing import Protocol
 
 import click
 from lagom import Container
 
 
-class Rebuild(Protocol):
+class Rebuild(ABC):
+    @abstractmethod
     def execute(self, revision_id: int, *, preview: bool) -> str: ...
 
 
