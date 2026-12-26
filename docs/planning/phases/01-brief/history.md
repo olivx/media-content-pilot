@@ -104,3 +104,11 @@ The owner requested smaller reviews after the first application change reached 1
 - Kept a private backup before preparing the initial public history. Renamed the local base to `main` and used the GitHub noreply address for both author and committer. Verified identical file trees and timestamps across all nine original commits before updating issue references in the planning documents.
 - Repeated `make check unit integration` and the connected Chrome journey on disposable databases. Quality checks, 16 unit tests, eight integration tests and the browser test passed. The reference lab retained three passing checks, 24 video tasks and 11 catalog tasks.
 - The owner requested separate pull requests and will handle review and merge. Review MP-077 first, then MP-078, then MP-053. Check the base and file list of each remaining pull request after each merge.
+
+### Issue board handoff
+
+2026-12-26 · MP-077, MP-078 and MP-053
+
+- The local phase table still showed three reviews. Verified that [PR #4](https://github.com/olivx/media-content-pilot/pull/4), [PR #5](https://github.com/olivx/media-content-pilot/pull/5) and [PR #6](https://github.com/olivx/media-content-pilot/pull/6) reached main. [Issue #2](https://github.com/olivx/media-content-pilot/issues/2), [issue #3](https://github.com/olivx/media-content-pilot/issues/3) and [issue #1](https://github.com/olivx/media-content-pilot/issues/1) were all closed as completed. Retained the existing acceptance evidence.
+- Adopted [GitHub Issues for active work](../../../decisions/0007-issue-board.md). On [PR #9](https://github.com/olivx/media-content-pilot/pull/9), replacing a plain reference with a closing keyword registered [issue #8](https://github.com/olivx/media-content-pilot/issues/8) for closure. Its status stayed in Backlog. Updated the open issue to In review and confirmed it by reading the status again.
+- Reconciled the snapshot with three completed tickets. The phase demonstration remains pending. MP-058 is next in the plan.

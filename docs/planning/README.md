@@ -1,6 +1,6 @@
 # Planning and session continuity
 
-The [MVP agreement](mvp.md) describes acceptance. The [product roadmap](roadmap.md) defines release outcomes, priority and forecast assumptions. The [board](board.md) shows active scope. The [handoff](status.md) identifies where to resume. Review the business outcome before proposing any implementation.
+The [MVP agreement](mvp.md) describes acceptance. The [product roadmap](roadmap.md) defines release outcomes, priority and forecast assumptions. Use [GitHub Issues](https://github.com/olivx/media-content-pilot/issues) for current work and the [phase snapshot](board.md) for release coverage. The [handoff](status.md) identifies where to resume. Review the business outcome before proposing any implementation.
 
 ## Intake and priorities
 
@@ -17,13 +17,15 @@ Use **P0** for loss, unintended charges, release safety and other critical block
 
 For new work, add the ID to the appropriate phase files below. Prefix the work label with the type and priority when different from a normal release feature. Record discovery date, affected ticket, impact, estimate and any displaced work in history. If priorities change, preserve the previous plan and explain the difference. Check prerequisites before promoting a ticket. At each review record actual effort, manual production time, waiting time and revised forecast.
 
-## GitHub issues
+## GitHub Issues board
 
-Use one [issue](https://github.com/olivx/media-content-pilot/issues) per active ticket. Search open and closed issues by the exact ticket ID before creating one. Start the title with `[MP-053]` or the applicable ID. The issue number is assigned separately. Use the [ticket template](../../.github/ISSUE_TEMPLATE/ticket.md) to describe the outcome, acceptance and exclusions.
+Use one [issue](https://github.com/olivx/media-content-pilot/issues) per active ticket. Search open and closed issues before creating one. Use the [ticket template](../../.github/ISSUE_TEMPLATE/ticket.md). Prefix planned work with its existing ID, such as `[MP-053]`. Link the issue to its phase plan and add its URL to the phase status row. Track standalone repository maintenance by issue number without assigning a product phase.
 
-Link the issue in the phase status row and link back to the ticket heading in the plan. Put the ticket ID in each related commit subject. Reference the issue with `Refs #N` in the commit body or pull request, replacing N with the actual number. Record why the approach changed, what failed and how the fix was verified. Close the issue after the acceptance check and owner review.
+Use native issue statuses for daily work. Map local Ready to Todo. Keep the last open GitHub status for a blocked ticket and record the blocker and recovery condition. Keep the local Blocked marker visible in the phase snapshot. Follow the [status procedure](../../.agents/skills/github-delivery/references/issues.md) when opening a ticket, starting work, requesting review or reconciling a merge.
 
-Use issue discussion for review and the phase history for a brief record of decisions and evidence. The local board is generated from phase records. No separate GitHub project is needed. Keep credentials, private channel information and raw logs out of public issues and diffs.
+Include the MP ID in planned commit subjects. Commit bodies and partial PRs use `Refs #N`. The PR delivering the completed ticket to the default branch uses `Closes #N` for features and maintenance or `Fixes #N` for bugs in its description. Use the GitHub issue number, including when it differs from the MP ID. [Check closing links](../../.agents/skills/github-delivery/references/publication.md) before the owner merges. Verify Done afterward. A closed duplicate or declined issue is not evidence of delivery.
+
+Use issue discussion for review. Record decisions, failures, retests and evidence in the phase history. Keep sensitive data and raw logs out of public artifacts. The [phase snapshot](board.md) is generated offline at handoff. It includes planned work without active issues. See [ADR 0007](../decisions/0007-issue-board.md).
 
 ## Where to write
 
@@ -31,7 +33,7 @@ Each phase owns four files. Tickets have stable IDs across all phases. Keep a ti
 
 - **spec.md** defines the outcome, prerequisites, exclusions, demonstration and acceptance check for each ticket.
 - **plan.md** describes the work under a heading for each ticket. Before changing scope, record the previous approach and reason in history.
-- **status.md** owns the live ticket table, next action and phase review. Record the precise blocker or link evidence from the last column. Update the next action after each change.
+- **status.md** records the latest verified phase snapshot, next action and phase review. Record the precise blocker or link evidence from the last column. Update the next action after each change.
 - **history.md** preserves dated attempts, including unsuccessful ones. Append corrections instead of rewriting previous observations. Link cross-phase decisions to the [ADR register](../decisions/README.md).
 
 Keep IDs unique when splitting or adding work. Add the same ID in the same order across the three ticket lists. Keep past IDs and evidence when work moves. Reopen a ticket if its acceptance check regresses.
@@ -47,7 +49,7 @@ Keep IDs unique when splitting or adding work. Add the same ID in the same order
 | In review | Awaiting verification or operator evaluation |
 | Done | Acceptance observed, relevant regression checks passed and evidence linked |
 
-The board prioritizes blocked work, then active work, review, ready and backlog. Once every ticket passes, run the phase demonstration. Set the phase review line to **Phase review** — Accepted followed by a link to the dated result. Until then, a phase with all tickets done stays in review. Reopen the review when scope or evidence changes.
+The phase snapshot prioritizes blocked work, then active work, review, ready and backlog. Once every ticket passes, run the phase demonstration. Set the phase review line to **Phase review** — Accepted followed by a link to the dated result. Until then, a phase with all tickets done stays in review. Reopen the review when scope or evidence changes.
 
 ## History entry
 

@@ -1,3 +1,4 @@
+from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import ClassVar
 
@@ -11,16 +12,16 @@ class Revision:
 
 
 class ReadRevision:
-    def __init__(self, catalog: "Catalog"):
+    def __init__(self, catalog: "CatalogRepository"):
         self._catalog = catalog
 
     def execute(self, workspace_id: int, revision_id: int) -> Revision:
         return self._catalog.fetch(workspace_id, revision_id)
 
 
-class Catalog:
-    def fetch(self, workspace_id: int, revision_id: int) -> Revision:
-        raise NotImplementedError
+class CatalogRepository(ABC):
+    @abstractmethod
+    def fetch(self, workspace_id: int, revision_id: int) -> Revision: ...
 
 
 class Revisions(Resource):

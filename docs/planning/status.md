@@ -1,8 +1,8 @@
 # Current handoff
 
-**State** — [MP-053](phases/01-brief/plan.md#mp-053) is in review. Application code and tests are on the feature branch for owner review. [MP-077](phases/01-brief/plan.md#mp-077) and [MP-078](phases/01-brief/plan.md#mp-078) cover setup and documentation separately. [Board](board.md) · [Verification notes](phases/01-brief/history.md)
+**State** — [MP-077, MP-078 and MP-053](phases/01-brief/history.md#issue-board-handoff) are complete. Use [GitHub Issues](https://github.com/olivx/media-content-pilot/issues) for active tickets and the [phase snapshot](board.md) for release progress.
 
-**Next action** — Review the [three branches](phases/01-brief/history.md#review-branches) in order. Use the [quickstart](../../README.md#review-mp-053) to check [GitHub issue #1](https://github.com/olivx/media-content-pilot/issues/1). Compare each branch against its immediate base. The owner will review and merge the pull requests. MP-058 follows acceptance.
+**Next action** — When starting the next delivery, check for an existing [MP-058](phases/01-brief/plan.md#mp-058) issue and follow the [board procedure](README.md#github-issues-board). Production spending controls remain in backlog.
 
 **Working agreement** — The owner confirmed hybrid assets and delegated remaining MVP defaults. Proceed on reversible product choices, record the reasoning and revisit based on evidence. Keep approvals for real spend and publishing separate. Provider selection and actual weekly capacity remain open.
 
@@ -10,7 +10,7 @@
 
 - [Product direction](../product/README.md), [channel settings and asset history](../product/art-direction.md) and [domain vocabulary](../product/domains.md).
 - [System architecture](../architecture/README.md), [accepted decisions](../decisions/README.md) and [engineering guide](../engineering/README.md).
-- [Python lab](../architecture/06-examples/README.md) and sample recipes. The channel API, studio, mode catalog and two migrations are under review. Workflow execution remains future work.
+- [Python lab](../architecture/06-examples/README.md) and sample recipes. The channel API, studio, mode catalog and two migrations are on main. Workflow execution remains future work.
 
 ## History
 
@@ -72,3 +72,7 @@ Split the 108 pending paths into [three reviews](phases/01-brief/history.md#revi
 ### 2026-12-24 — Pull request review
 
 Review [local infrastructure](https://github.com/olivx/media-content-pilot/issues/2), [documentation](https://github.com/olivx/media-content-pilot/issues/3) and [application behavior](https://github.com/olivx/media-content-pilot/issues/1) in that order. The [branch table](phases/01-brief/history.md#review-branches) identifies each comparison base. Manual acceptance and merge remain with the owner.
+
+### 2026-12-26 — Issue board handoff
+
+[ADR 0007](../decisions/0007-issue-board.md) records the move to native issue statuses. [Closure evidence and next action](phases/01-brief/history.md#issue-board-handoff) supersede the earlier branch review instructions.

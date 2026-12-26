@@ -1,9 +1,10 @@
 """A local credential for one trusted caller, replaceable at composition time."""
 
+from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from hashlib import sha256
 from hmac import compare_digest
-from typing import Annotated, Protocol
+from typing import Annotated
 
 from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -15,11 +16,12 @@ class Identity:
     grants: frozenset[tuple[int, str]]
 
 
-class Verifier(Protocol):
+class Verifier(ABC):
+    @abstractmethod
     def verify(self, token: str) -> Identity | None: ...
 
 
-class LocalKey:
+class LocalKey(Verifier):
     def __init__(self, secret: str, caller: Identity):
         if len(secret) < 32 or not secret.isascii() or any(c.isspace() for c in secret):
             raise ValueError("Supply a randomly generated bearer secret")

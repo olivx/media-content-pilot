@@ -48,21 +48,27 @@ def render(root: Path) -> str:
             f"| [{title}]({path}/status.md) | {phase} | {done}/{len(tickets)} | {focus} "
             f"| [Spec]({path}/spec.md) · [Plan]({path}/plan.md) · [History]({path}/history.md) |"
         )
-    return "\n".join([
-        "# Delivery board",
-        "",
-        f"**{completed}/{len(seen)} tickets done** across {len(rows)} phases. "
-        "Counts track tickets. Release acceptance depends on the demonstration.",
-        "",
-        "[Product roadmap](roadmap.md) · [Current handoff](status.md) · [How to update this board](README.md)",
-        "",
-        "| Phase and tickets | State | Done | Focus | Records |",
-        "|---|---|---|---|---|",
-        *rows,
-        "",
-        "Generated from phase status files. See each specification for dependencies.",
-        "",
-    ])
+    return "\n".join(
+        [
+            "# Delivery phase snapshot",
+            "",
+            "[Live issue board](https://github.com/olivx/media-content-pilot/issues) · "
+            "This offline summary reflects the last phase handoff.",
+            "",
+            f"**{completed}/{len(seen)} tickets done** across {len(rows)} phases. "
+            "Counts track tickets. Release acceptance depends on the demonstration.",
+            "",
+            "[Product roadmap](roadmap.md) · [Current handoff](status.md) · "
+            "[Update the snapshot](README.md)",
+            "",
+            "| Phase and tickets | State | Done | Focus | Records |",
+            "|---|---|---|---|---|",
+            *rows,
+            "",
+            "Generated from phase status files. See each specification for dependencies.",
+            "",
+        ]
+    )
 
 
 if __name__ == "__main__":

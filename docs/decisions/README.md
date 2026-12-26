@@ -10,6 +10,7 @@ The owner accepted this direction during the product interview. Acceptance recor
 | [ADR 0004](0004-workflows.md) | Adopt existing workflow tools after evaluation | Accepted strategy, runtime open |
 | [ADR 0005](0005-local-first.md) | Start locally and track cost by operation | Accepted |
 | [ADR 0006](0006-production-modes.md) | Separate channel identity from reusable production modes | Accepted direction |
+| [ADR 0007](0007-issue-board.md) | Track active tickets in GitHub Issues and verify closure on merge | Accepted |
 
 ## Maintaining decisions
 

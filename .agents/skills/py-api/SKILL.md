@@ -1,16 +1,17 @@
 ---
 name: py-api
-description: Register FastAPI resource classes with centralized authentication and explicit permission coverage for each action.
+description: Implement FastAPI routes, DTOs, views, request checks, error mapping and access controls for the Studio API.
 ---
 
-Read the example templates in assets together. Use them as sibling modules or update imports for the target package. They require FastAPI and Lagom. Run pytest on assets/test_resources.py with httpx installed.
+Keep application assembly in `infrastructure/hosts/api/main.py`. Put Lagom bindings in dependencies, settings with their integration, and exception mapping in the host's errors module. Use middleware for the operation scope. Keep concrete sessions out of route parameters.
 
-## Resource registration
+- In `routes.py`, implement the host's `Router` ABC. In `setup(container)`, resolve the views and register paths, methods, dependencies and response models once per application.
+- In `schema.py`, name wire models by purpose with a `DTO` suffix, such as `EditDraftDTO` and `DraftDTO`. Convert validated input to domain dataclasses.
+- In `views.py`, type path parameters such as `channel_id: UUID`. Use FastAPI's typed parameters for simple headers. Use a dependency receiving `Request` for request-dependent checks, attached at the narrowest applicable route or router. Pass only validated values to use cases.
+- Keep views stateless. Call the use case and return its data for serialization. Map business errors centrally. An invalid UUID fails before a repository lookup. Whether a draft belongs to that channel is checked by the operation and scoped query.
 
-Bind the business port to a real adapter in Lagom. Resolve resource classes once during assembly. Keep the endpoint stateless. Only request data goes into action arguments. Map domain exceptions centrally. Install the session middleware at the host boundary. Resolve the current session in repositories.
+The trusted single-operator Studio runs on loopback. Preserve that boundary. Scope child reads and writes to the channel in the path. Test a valid draft ID belonging to a different channel and confirm no data leaks or changes. Read [authentication and grants](references/auth.md) only for protected endpoints or an exposure change.
 
-Adapt the member path converters and action table to each module. Declare permissions for exactly the methods implemented. Keep one registry across modules. The global gate checks the matched route template and method. The startup inventory rejects additions outside the registry. Always run ASGI lifespan. Disable runtime route mutation. Mounted apps, raw Starlette routes, WebSockets and docs require separate protection. This template exposes none of them.
+## Verify
 
-## Verification
-
-Exercise every registered method without credentials and with the wrong workspace. Require an explicit reviewed change to introduce a public surface. Test a forgotten policy and an extra route. Swap the verifier at assembly and run the same route suite again.
+Exercise the mounted routes. Check malformed input before dispatch, missing records, successful DTO serialization, stale edits where applicable. Build two app instances to detect shared registrations.
